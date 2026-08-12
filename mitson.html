@@ -1,0 +1,265 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mitson Pharmacy & Stores - Your trusted partner in health, wellness and everyday essentials.">
+<title>Mitson Pharmacy & Stores | Your Health. Your Wellness.</title>
+<style>
+:root{--green:#087443;--green2:#0aa36b;--dark:#12352b;--blue:#1479a8;--light:#f4fbf7;--text:#25352f;--muted:#687871;--white:#fff;--shadow:0 18px 50px rgba(12,65,48,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;color:var(--text);line-height:1.6;background:#fff}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+.topbar{background:var(--dark);color:#fff;font-size:13px;padding:9px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:20px}
+header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px rgba(0,0,0,.06)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--dark);font-size:21px}
+.logo-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,var(--green),var(--green2));color:#fff;display:grid;place-items:center;font-size:23px;font-weight:900}
+.logo small{display:block;font-size:11px;letter-spacing:1.5px;color:var(--green);font-weight:700}
+.navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:700}
+.navlinks a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:13px 20px;font-weight:800;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(8,116,67,.2)}
+.btn-primary:hover{background:#075e37;transform:translateY(-2px)}
+.btn-outline{border:1px solid #d6e6df;color:var(--green);background:#fff}
+.menu{display:none;background:none;border:0;font-size:28px;color:var(--dark)}
+.hero{background:linear-gradient(120deg,#eefaf4 0%,#f8fcfb 55%,#eaf6fb 100%);padding:85px 0 75px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:60px}
+.badge{display:inline-flex;background:#ddf5e9;color:var(--green);padding:8px 13px;border-radius:999px;font-weight:800;font-size:12px;margin-bottom:20px}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.03;color:var(--dark);letter-spacing:-2.5px;margin-bottom:20px}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:18px;color:var(--muted);max-width:610px;margin-bottom:30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-card{min-height:420px;border-radius:28px;background:linear-gradient(145deg,#087443,#0ba06a);position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:flex-end;padding:28px}
+.practitioner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}.hero-card:before{z-index:1}.hero-card:after{z-index:1}.hero-panel{z-index:2} .hero-card:before{content:"";position:absolute;width:330px;height:330px;border-radius:50%;background:rgba(255,255,255,.09);right:-90px;top:-80px}
+.hero-card:after{content:"✚";position:absolute;font-size:230px;color:rgba(255,255,255,.07);right:30px;top:35px;font-weight:900}
+.hero-panel{position:relative;z-index:2;background:rgba(255,255,255,.96);border-radius:20px;padding:23px;width:100%;box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.hero-panel strong{font-size:20px;color:var(--dark)}
+.hero-panel p{font-size:14px;margin:5px 0 0;color:var(--muted)}
+.stats{padding:24px 0;background:#fff;border-bottom:1px solid #edf2ef}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat{display:flex;gap:14px;align-items:center;padding:15px 20px}
+.icon{width:48px;height:48px;border-radius:13px;background:#e8f7ef;color:var(--green);display:grid;place-items:center;font-size:22px}
+.stat strong{display:block;color:var(--dark);font-size:15px}.stat span{font-size:12px;color:var(--muted)}
+section{padding:88px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 45px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.section-head h2{font-size:40px;line-height:1.12;color:var(--dark);letter-spacing:-1px;margin-bottom:13px}
+.section-head p{color:var(--muted)}
+.products{background:var(--light)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e5eee9;border-radius:18px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .bigicon{width:58px;height:58px;border-radius:16px;background:#e8f7ef;display:grid;place-items:center;font-size:28px;margin-bottom:18px}
+.card h3{color:var(--dark);margin-bottom:8px}.card p{color:var(--muted);font-size:14px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-box{background:linear-gradient(145deg,#0a7548,#0d9b69);border-radius:26px;padding:42px;color:#fff;min-height:390px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.about-box:after{content:"✚";position:absolute;font-size:240px;right:-30px;bottom:-70px;color:rgba(255,255,255,.07)}
+.about-box h2{font-size:39px;line-height:1.1;max-width:450px;position:relative;z-index:1}
+.about-box p{margin-top:16px;max-width:500px;color:rgba(255,255,255,.86);position:relative;z-index:1}
+.checks{display:grid;gap:17px;margin-top:25px}.check{display:flex;gap:12px;align-items:flex-start}.check b{color:var(--green)}.check strong{color:var(--dark);display:block}.check span{font-size:14px;color:var(--muted)}
+.cta{background:var(--dark);color:#fff;border-radius:25px;padding:55px 60px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.cta h2{font-size:35px;line-height:1.1}.cta p{color:#c4d5cf;margin-top:10px}
+.contact{background:#f6faf8}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.contact-card{background:#fff;border-radius:20px;padding:30px;border:1px solid #e3ece7}
+.contact-item{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid #edf1ef}.contact-item:last-child{border:0}
+.contact-item .icon{flex:none}.contact-item strong{display:block;color:var(--dark)}.contact-item span{color:var(--muted);font-size:14px}
+.form{display:grid;gap:13px}.form input,.form textarea{width:100%;padding:14px 15px;border:1px solid #dce8e3;border-radius:10px;font:inherit;outline:none}.form textarea{min-height:125px;resize:vertical}.form input:focus,.form textarea:focus{border-color:var(--green)}
+footer{background:#09251d;color:#c5d3ce;padding:50px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:35px}.footer-logo{color:#fff}.footer-grid h4{color:#fff;margin-bottom:15px}.footer-grid a{display:block;font-size:14px;margin:9px 0}.footer-grid a:hover{color:#fff}.copyright{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;font-size:12px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:800px){
+ .topbar .container{justify-content:center}.topbar .hide-mobile{display:none}
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.08);flex-direction:column;gap:18px}
+ .navlinks.open{display:flex}.navlinks .btn{width:100%}.menu{display:block}
+ .hero{padding:55px 0}.hero-grid,.services,.contact-grid{grid-template-columns:1fr}.hero-card{min-height:330px}
+ .stats-grid,.cards{grid-template-columns:1fr}.stats-grid{gap:0}.section-head h2{font-size:32px}
+ .cta{padding:35px 28px;flex-direction:column;align-items:flex-start}.cta h2{font-size:30px}
+ .footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}
+}
+@media(max-width:480px){.hero h1{font-size:43px}.actions .btn{width:100%}section{padding:65px 0}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}.copyright{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Quality healthcare products & everyday essentials</span>
+    <span class="hide-mobile">📞 [Phone Number] &nbsp; | &nbsp; 💬 WhatsApp</span>
+  </div>
+</div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <span class="logo-mark">✚</span>
+      <span>Mitson Pharmacy & Stores<small>HEALTH • WELLNESS • CARE</small></span>
+    </a>
+    <button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#shop" onclick="closeMenu()">Shop</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+      <a class="btn btn-primary" href="https://wa.me/2340000000000" target="_blank">Order on WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge">YOUR TRUSTED COMMUNITY PHARMACY</span>
+      <h1>Your Health.<br><span>Your Wellness.</span><br>Our Priority.</h1>
+      <p>Quality medicines, health products, personal care essentials and everyday needs — all in one convenient place.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#shop">Explore Our Products</a>
+        <a class="btn btn-outline" href="#contact">Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img class="practitioner" src="https://professions.ng/wp-content/uploads/2023/07/The-Process-of-Becoming-a-Doctor-in-Nigeria-A-Roadmap2.jpg" loading="eager">
+      <div class="hero-panel">
+        <strong>Healthcare made simple.</strong>
+        <p>Tell us what you need and our team can help you check product availability.</p>
+        <br>
+        <a class="btn btn-primary" href="https://wa.me/2340000000000" target="_blank">💬 Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><div class="icon">✓</div><div><strong>Quality-Focused</strong><span>Carefully selected products</span></div></div>
+    <div class="stat"><div class="icon">♡</div><div><strong>Customer Care</strong><span>Friendly, helpful service</span></div></div>
+    <div class="stat"><div class="icon">⚡</div><div><strong>Convenient</strong><span>Health & everyday essentials</span></div></div>
+  </div>
+</div>
+
+<section id="shop" class="products">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">What We Offer</div>
+      <h2>Everything You Need, All in One Place</h2>
+      <p>Browse our main product categories or contact us to ask about a specific item.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="bigicon">💊</div><h3>Medicines</h3><p>Prescription and over-the-counter medicines, subject to applicable requirements.</p></div>
+      <div class="card"><div class="bigicon">❤️</div><h3>Health & Wellness</h3><p>Selected wellness products and healthcare essentials for everyday needs.</p></div>
+      <div class="card"><div class="bigicon">🧴</div><h3>Personal Care</h3><p>Hygiene, skincare, beauty and personal care essentials.</p></div>
+      <div class="card"><div class="bigicon">👶</div><h3>Baby Care</h3><p>Everyday baby-care products and essentials for growing families.</p></div>
+      <div class="card"><div class="bigicon">🩺</div><h3>Medical Supplies</h3><p>First-aid and selected medical supplies for home and everyday use.</p></div>
+      <div class="card"><div class="bigicon">🏠</div><h3>Everyday Essentials</h3><p>Useful household and lifestyle products conveniently available in one store.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Our Services</div>
+      <h2>Here to Support Your Health Journey</h2>
+      <p>We focus on convenient access, clear information and a welcoming customer experience.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="bigicon">📋</div><h3>Prescription Support</h3><p>Ask our team about prescription requirements and product availability.</p></div>
+      <div class="card"><div class="bigicon">💬</div><h3>Product Enquiries</h3><p>Send us a message to check whether a product is available before visiting.</p></div>
+      <div class="card"><div class="bigicon">🛍️</div><h3>Convenient Shopping</h3><p>Find health, personal care and everyday essentials in one convenient location.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container services">
+    <div class="about-box">
+      <div class="eyebrow" style="color:#b9f1d5">About Mitson</div>
+      <h2>More Than a Pharmacy.</h2>
+      <p>Mitson Pharmacy & Stores is built around a simple idea: making access to health and everyday essentials easier, more convenient and customer-focused.</p>
+    </div>
+    <div>
+      <div class="eyebrow">Why Choose Us</div>
+      <h2 style="font-size:39px;line-height:1.1;color:var(--dark);margin-bottom:15px">A store you can count on.</h2>
+      <p style="color:var(--muted)">We aim to provide a welcoming experience and a practical range of products for individuals and families.</p>
+      <div class="checks">
+        <div class="check"><div class="icon">✓</div><div><strong>Quality-focused selection</strong><span>Products chosen with customer needs in mind.</span></div></div>
+        <div class="check"><div class="icon">✓</div><div><strong>Friendly service</strong><span>Helpful assistance when you need it.</span></div></div>
+        <div class="check"><div class="icon">✓</div><div><strong>Convenient access</strong><span>Health and everyday essentials in one place.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <div><h2>Looking for a product?</h2><p>Message Mitson Pharmacy & Stores and ask about availability.</p></div>
+      <a class="btn btn-primary" style="background:#fff;color:var(--green)" href="https://wa.me/2340000000000" target="_blank">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Visit or Contact Us</h2>
+      <p>Replace the placeholder details below with Mitson Pharmacy & Stores' real business information.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-item"><div class="icon">📍</div><div><strong>Store Address</strong><span>[Insert Store Address]</span></div></div>
+        <div class="contact-item"><div class="icon">📞</div><div><strong>Phone</strong><span>[Insert Phone Number]</span></div></div>
+        <div class="contact-item"><div class="icon">💬</div><div><strong>WhatsApp</strong><span>[Insert WhatsApp Number]</span></div></div>
+        <div class="contact-item"><div class="icon">✉️</div><div><strong>Email</strong><span>[Insert Email Address]</span></div></div>
+        <div class="contact-item"><div class="icon">🕐</div><div><strong>Opening Hours</strong><span>Monday – Saturday: [Insert Hours]<br>Sunday: [Insert Hours]</span></div></div>
+      </div>
+      <div class="contact-card">
+        <h3 style="color:var(--dark);margin-bottom:6px">Send an Enquiry</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:18px">For general enquiries, use the form below.</p>
+        <form class="form" onsubmit="sendEnquiry(event)">
+          <input id="name" type="text" placeholder="Your name" required>
+          <input id="phone" type="tel" placeholder="Phone number" required>
+          <input id="email" type="email" placeholder="Email address">
+          <textarea id="message" placeholder="How can we help you?" required></textarea>
+          <button class="btn btn-primary" type="submit">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo footer-logo"><span class="logo-mark">✚</span><span>Mitson Pharmacy & Stores<small style="color:#82d7b0">HEALTH • WELLNESS • CARE</small></span></div>
+        <p style="font-size:14px;margin-top:15px;max-width:420px">Your trusted destination for healthcare products, personal care and everyday essentials.</p>
+      </div>
+      <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#shop">Shop</a><a href="#contact">Contact</a></div>
+      <div><h4>Contact</h4><a href="#contact">📍 [Store Address]</a><a href="tel:+2340000000000">📞 [Phone Number]</a><a href="https://wa.me/2340000000000" target="_blank">💬 WhatsApp</a><a href="mailto:email@example.com">✉️ [Email Address]</a></div>
+    </div>
+    <div class="copyright"><span>© 2026 Mitson Pharmacy & Stores. All Rights Reserved.</span><span>Website sample — replace placeholders with actual business details.</span></div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+function closeMenu(){document.getElementById('navlinks').classList.remove('open')}
+function sendEnquiry(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const msg=document.getElementById('message').value.trim();
+  const text=encodeURIComponent(`Hello Mitson Pharmacy & Stores,%0A%0AName: ${name}%0APhone: ${phone}%0AEnquiry: ${msg}`);
+  window.open(`https://wa.me/2340000000000?text=${text}`,'_blank');
+}
+</script>
+</body>
+</html>
